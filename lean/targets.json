@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015842-69E7-EventualStrictBoundForSignedOmegaSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a real parameter $a \\ge 2$ and a real cutoff $x$, define\n\\[\nW_a(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-a)^{\\Omega(n)}.\n\\]\nThe conjecture asserts that for every such $a$ there exists a real threshold $x_0(a)$ such that for every real $x\\ge x_0(a)$,\n\\[\n\\lvert W_a(x)\\rvert < x^{\\log_2 a}.\n\\]",
+          "title": "Johnston, Leong and Tudzi’s conjecture on an eventual strict bound for signed Omega sums",
+          "value": "The conjecture asks whether cancellation in the signed sum gives an eventual strict bound with coefficient one for each real parameter in the stated range."
+        },
+        "zh": {
+          "statement": "对实参数 $a\\ge 2$ 和实数截点 $x$，定义\n\\[\nW_a(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-a)^{\\Omega(n)}.\n\\]\n猜想断言，对每个这样的 $a$，存在实数阈值 $x_0(a)$，使得对每个实数 $x\\ge x_0(a)$，都有\n\\[\n\\lvert W_a(x)\\rvert < x^{\\log_2 a}.\n\\]",
+          "title": "Johnston、Leong 与 Tudzi 关于带符号欧米伽和的最终严格上界猜想",
+          "value": "此猜想问带符号求和中的抵消能否对所述范围内的每个实参数给出系数为一的最终严格上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel R. Johnston",
+          "Nicol Leong",
+          "Sebastian Tudzi"
+        ],
+        "locator": "Page three, Conjecture One dot Four and the preceding definition of the summatory function. Page twenty-five, Section Five dot Two, Equation Five dot Four states the normalized form.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the earlier fixed-parameter conjecture with a specified threshold, cited on page one. Daniel R. Johnston, Nicol Leong, and Sebastian Tudzi posed the conjecture for real parameters and proved the case with parameter three in Theorem One dot Six.",
+        "revision": "ae62f17846f0d31fefb2de2e454ce4b573216f81",
+        "sha256": "e4aad6eb924ef9152f1feaebf365616e0923fdba1ccdccf3a050f37f4728f6cb"
+      },
+      "state": "preparing",
+      "target_digest": "8eadfc876349205e4b48ded20cf73306a07f98096bc4c2abb9e44f2f962f80d5"
+    }
+  }
 }
