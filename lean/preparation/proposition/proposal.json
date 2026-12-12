@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real parameter $a \\ge 2$ and a real cutoff $x$",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ a : ℝ, 2 ≤ a →\n    ∃ x₀ : ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such $a$ there exists a real threshold $x_0(a)$ such that for every real $x\\ge x_0(a)$,",
+      "id": "cutoff-quantifiers",
+      "lean_fragment": "∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "W_a(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-a)^{\\Omega(n)}.",
+      "id": "signed-summation",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n        (fun n => (-a) ^ ArithmeticFunction.cardFactors n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, $\\Omega(n)$ counts the prime factors of $n$ with multiplicity.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(fun n => (-a) ^ ArithmeticFunction.cardFactors n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The notation $\\log_2 a$ denotes the logarithm of $a$ to base two.",
+      "id": "base-two-exponent",
+      "lean_fragment": "| <\n        Real.rpow x (Real.logb 2 a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert W_a(x)\\rvert < x^{\\log_2 a}.",
+      "id": "strict-magnitude-bound",
+      "lean_fragment": "|Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n        (fun n => (-a) ^ ArithmeticFunction.cardFactors n)| <\n        Real.rpow x (Real.logb 2 a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae62f17846f0d31fefb2de2e454ce4b573216f81",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the full conjecture for every real weight at least two. It assigns a real threshold to each weight and imposes the strict bound at every real cutoff from that threshold onward.",
+      "credit": "Daniel R. Johnston, Nicol Leong, and Sebastian Tudzi posed the conjecture for real weights and proved the case of weight three. Zhi-Wei Sun had earlier posed the weight two conjecture with the specified threshold of three thousand seventy-eight.",
+      "motivation": "The signed summatory function measures cancellation when each positive integer contributes a power of the negative of a real weight. The conjecture asks if that cancellation eventually keeps the magnitude strictly below the power of the cutoff whose exponent is the base two logarithm of the weight.",
+      "statement": "For a real parameter $a \\ge 2$ and a real cutoff $x$, define\n\\[\nW_a(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-a)^{\\Omega(n)}.\n\\]\nThe conjecture asserts that for every such $a$ there exists a real threshold $x_0(a)$ such that for every real $x\\ge x_0(a)$,\n\\[\n\\lvert W_a(x)\\rvert < x^{\\log_2 a}.\n\\]",
+      "title": "Johnston, Leong and Tudzi’s conjecture on an eventual strict bound for signed Omega sums"
+    },
+    "zh": {
+      "contribution": "冻结命题完整表达实权重至少为二时的猜想。每个权重可取各自的实阈值，从该阈值起的每个实截点都须满足严格上界。",
+      "credit": "Daniel R. Johnston、Nicol Leong 与 Sebastian Tudzi 提出实权重的一般猜想，并证明权重为三的情形。孙智伟此前提出权重固定为二且阈值指定为三千零七十八的猜想。",
+      "motivation": "每个正整数贡献一项，以实权重的相反数为底，以按重数计算的素因子个数为指数。猜想询问正负项的抵消能否使全和的绝对值最终始终严格小于截点的相应幂次，幂指数是权重以二为底的对数。",
+      "statement": "对实参数 $a\\ge 2$ 和实数截点 $x$，定义\n\\[\nW_a(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-a)^{\\Omega(n)}.\n\\]\n猜想断言，对每个这样的 $a$，存在实数阈值 $x_0(a)$，使得对每个实数 $x\\ge x_0(a)$，都有\n\\[\n\\lvert W_a(x)\\rvert < x^{\\log_2 a}.\n\\]",
+      "title": "Johnston、Leong 与 Tudzi 关于带符号欧米伽和的最终严格上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015842-69E7-EventualStrictBoundForSignedOmegaSums",
+  "review_scope": {
+    "boundary_cases": "The endpoint a equal to two belongs to the target, and the cutoff includes equality at the selected threshold. Enlarging the threshold to at least two confines the real power to positive cutoffs without changing the eventual assertion.",
+    "correspondence": {
+      "conclusion": "The absolute value of the entire signed sum is strictly less than the cutoff raised to the base two logarithm of the parameter.",
+      "correspondence": "The natural interval includes exactly the positive integers below or equal to the cutoff. The target uses Real.logb with base two and Real.rpow for the real exponent, and applies absolute value outside the sum.",
+      "definitions": "The summand is a natural power of the negative real weight, with exponent the prime factor count with multiplicity. The target takes the sum over the natural interval from one through the natural floor of the real cutoff.",
+      "hypotheses": "The parameter a is real and at least two. Each such parameter admits a real threshold, and the proposition tests all real cutoffs at or above that chosen threshold.",
+      "reviewer": "site-review-AlSKj9f8Eo_Z5rMS1QR78BavZ2Dg6G_Kz-UZd8wA-y0",
+      "scope": "Section 5.2 equation 5.4 restates the same eventual strict bound after division by a positive normalizer. Theorem 1.6 treats weight three. Conjecture 5.1 concerns a separate limit in the weight.",
+      "source_statement": "Conjecture 1.4 on page 3 of arXiv version three asserts the eventual strict magnitude bound for every real parameter at least two."
+    },
+    "dependencies": "Mathlib supplies natural floor, finite natural intervals, prime factor counting with multiplicity, absolute value, base logarithms and real powers. The proposition takes no analytic estimates as hypotheses.",
+    "domains": "The weight, threshold and cutoff range over the reals. The finite sum indices are positive naturals, and the multiplicities are nonnegative integers.",
+    "nonvacuity": "The parameter domain includes two and three. Every real threshold has an unbounded ray of real cutoffs above it, so each admissible parameter imposes infinitely many actual inequalities.",
+    "preparer": "site-publication-ae62f17846f0d31fefb2de2e454ce4b573216f81",
+    "reviewer": "site-review-AlSKj9f8Eo_Z5rMS1QR78BavZ2Dg6G_Kz-UZd8wA-y0",
+    "source_sha256": "e4aad6eb924ef9152f1feaebf365616e0923fdba1ccdccf3a050f37f4728f6cb",
+    "target_digest": "8eadfc876349205e4b48ded20cf73306a07f98096bc4c2abb9e44f2f962f80d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel R. Johnston",
+      "Nicol Leong",
+      "Sebastian Tudzi"
+    ],
+    "locator": "Page three, Conjecture One dot Four and the preceding definition of the summatory function. Page twenty-five, Section Five dot Two, Equation Five dot Four states the normalized form.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the earlier fixed-parameter conjecture with a specified threshold, cited on page one. Daniel R. Johnston, Nicol Leong, and Sebastian Tudzi posed the conjecture for real parameters and proved the case with parameter three in Theorem One dot Six.",
+    "revision": "ae62f17846f0d31fefb2de2e454ce4b573216f81",
+    "sha256": "e4aad6eb924ef9152f1feaebf365616e0923fdba1ccdccf3a050f37f4728f6cb"
+  },
+  "source_digest": "e4aad6eb924ef9152f1feaebf365616e0923fdba1ccdccf3a050f37f4728f6cb",
+  "sources": {
+    "README.md": {
+      "sha256": "e4aad6eb924ef9152f1feaebf365616e0923fdba1ccdccf3a050f37f4728f6cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℝ, 2 ≤ a →\n    ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →\n      |Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n        (fun n => (-a) ^ ArithmeticFunction.cardFactors n)| <\n        Real.rpow x (Real.logb 2 a)\n",
+    "state": "preparing",
+    "target_digest": "8eadfc876349205e4b48ded20cf73306a07f98096bc4c2abb9e44f2f962f80d5"
+  },
+  "target_id": "proposition"
+}

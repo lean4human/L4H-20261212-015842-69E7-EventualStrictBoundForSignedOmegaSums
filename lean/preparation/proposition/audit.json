@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint two is included. All real weights above two are included, including noninteger weights.",
+      "clause": "parameter-domain",
+      "conclusion": "Each weight in the stated range must admit an eventual strict magnitude bound.",
+      "definitions": "The real numeral two is the lower endpoint for the weight used both in the summand and in the exponent.",
+      "dependencies": "The real type and its order implement the parameter domain without an analytic assumption.",
+      "hypotheses": "The weak lower bound on the real weight is exactly the conditional premise for existence of a threshold.",
+      "nonvacuity": "The admissible weights include two and three and form an unbounded real interval.",
+      "quantifiers": "The universally quantified real weight is chosen before the threshold is selected.",
+      "scope_and_credit": "Johnston, Leong, and Tudzi give this inclusive parameter range in Conjecture 1.4 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A valid threshold can be increased to at least two. This leaves an equivalent eventual statement with positive cutoffs.",
+      "clause": "cutoff-quantifiers",
+      "conclusion": "The strict bound applies at every cutoff in the resulting real ray, including its first point.",
+      "definitions": "The notation for the threshold indicates possible dependence on the weight. The cutoff is real even though the summation index is natural.",
+      "dependencies": "The threshold construction uses the order on the real numbers, with no auxiliary uniformity or convergence assumptions.",
+      "hypotheses": "The cutoff must be at least the chosen threshold, for the current admissible weight.",
+      "nonvacuity": "For each threshold, the cutoff can equal it or be any larger real number, so the conditional quantifier has an unbounded test domain.",
+      "quantifiers": "The existential real threshold lies inside the universal weight quantifier and before the universal cutoff quantifier.",
+      "scope_and_credit": "Page 3 writes a weight dependent threshold and page 25 again describes sufficiently large cutoffs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a noninteger cutoff the floor retains exactly the included integers. Below one the interval is empty. At an integer endpoint its term is included.",
+      "clause": "signed-summation",
+      "conclusion": "The target forms the same signed sum and takes the magnitude only after adding all its terms.",
+      "definitions": "Finset.Icc gives the closed interval from one through the natural floor. The summand is a natural power of the negative real weight.",
+      "dependencies": "Natural floor and Finset.Icc give the finite index set. Natural exponentiation preserves the sign determined by the factor count.",
+      "hypotheses": "A summation index is a positive integer whose real value is at most the cutoff, with no parity restriction.",
+      "nonvacuity": "The interval contains one for every cutoff at least one and grows without bound along the positive real ray.",
+      "quantifiers": "For each real weight and cutoff, the definition sums once over each admissible positive integer.",
+      "scope_and_credit": "The definition immediately before Conjecture 1.4 on page 3 is the unrestricted signed sum over positive integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer one has zero factors and contributes one. The integer four has two factors counted with multiplicity and contributes the square of the weight.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "Each summand is the negative weight raised to the total count, so its sign follows the parity of that count.",
+      "definitions": "ArithmeticFunction.cardFactors counts prime factors with multiplicity and returns a natural exponent.",
+      "dependencies": "The target relies on the Mathlib prime factor count and natural exponentiation on reals.",
+      "hypotheses": "The finite interval starts at one, so the count is applied only to positive integers.",
+      "nonvacuity": "Whenever the cutoff is at least four, the summands at two and four test distinct multiplicities and signs.",
+      "quantifiers": "The factor count is evaluated at every positive natural index in the finite sum.",
+      "scope_and_credit": "The introduction on page 1 expressly counts prime factors with multiplicity, and the generalized sum on page 3 uses the same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight two the exponent is one. A real weight such as three uses a noninteger exponent.",
+      "clause": "base-two-exponent",
+      "conclusion": "The real power on the right has base equal to the cutoff and exponent equal to the logarithm of the weight.",
+      "definitions": "Real.logb takes the base two and the argument a. Real.rpow raises the real cutoff to that real exponent.",
+      "dependencies": "The base logarithm and the real power use standard Mathlib definitions. Eventual positive cutoffs suffice for the source formula.",
+      "hypotheses": "A weight of at least two is positive, so the base two logarithm in the original expression is defined.",
+      "nonvacuity": "On a positive cutoff ray this normalizing power is positive and meaningful for every allowed weight.",
+      "quantifiers": "The exponent is determined by the chosen real weight and is used for every cutoff on its ray.",
+      "scope_and_credit": "Page 3 defines the base two logarithm just after equation 1.7, and page 25 divides by that same power in the normalized form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the strict comparison. At cutoff one the sum and cutoff power both equal one, and the eventual threshold allows that cutoff to be excluded.",
+      "clause": "strict-magnitude-bound",
+      "conclusion": "The magnitude of the signed sum is strictly smaller than the right side, with coefficient one.",
+      "definitions": "The absolute value encloses the entire finite sum, and the comparison uses the source power of the cutoff.",
+      "dependencies": "For sufficiently large positive cutoffs, division by the positive right side yields the equivalent normalized comparison with one.",
+      "hypotheses": "The antecedents are the inclusive weight bound and the cutoff being at least the selected threshold.",
+      "nonvacuity": "Every weight must satisfy the strict inequality beyond a finite real threshold, on an unbounded set of cutoffs.",
+      "quantifiers": "For every admissible real weight, the asserted strict comparison holds at all real cutoffs from its selected threshold onward.",
+      "scope_and_credit": "Conjecture 1.4 states the strict comparison. Theorem 1.6 yields its weight three case. Conjecture 5.1 asserts a limit of normalized limsups as the weight grows.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aba3a19ba0da72cd2dc88301f572adb343a47fcbe03f92d2d87e360b160e82e6",
+  "repository": "lean4human/L4H-20261212-015842-69E7-EventualStrictBoundForSignedOmegaSums",
+  "reviewer_operation": "site-review-AlSKj9f8Eo_Z5rMS1QR78BavZ2Dg6G_Kz-UZd8wA-y0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors introduce the signed summatory function immediately before Conjecture 1.4 on page 3, using the multiplicity definition from page 1 and the base two logarithm defined after equation 1.7. The six anchored clauses account for the inclusive real weight range, weight dependent threshold, full real cutoff ray, positive integer summation with its signed natural powers, real normalizing power, and strict magnitude comparison. Equation 5.4 on page 25 is an equivalent comparison on positive cutoffs. The original article proves the weight three case and poses the parameter limit in Conjecture 5.1 separately.",
+  "source_digest": "e4aad6eb924ef9152f1feaebf365616e0923fdba1ccdccf3a050f37f4728f6cb",
+  "target_id": "proposition"
+}
