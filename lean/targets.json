@@ -24,6 +24,30 @@
           "value": "此猜想问带符号求和中的抵消能否对所述范围内的每个实参数给出系数为一的最终严格上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint a equal to two belongs to the target, and the cutoff includes equality at the selected threshold. Enlarging the threshold to at least two confines the real power to positive cutoffs without changing the eventual assertion.",
+        "correspondence": {
+          "conclusion": "The absolute value of the entire signed sum is strictly less than the cutoff raised to the base two logarithm of the parameter.",
+          "correspondence": "The natural interval includes exactly the positive integers below or equal to the cutoff. The target uses Real.logb with base two and Real.rpow for the real exponent, and applies absolute value outside the sum.",
+          "definitions": "The summand is a natural power of the negative real weight, with exponent the prime factor count with multiplicity. The target takes the sum over the natural interval from one through the natural floor of the real cutoff.",
+          "hypotheses": "The parameter a is real and at least two. Each such parameter admits a real threshold, and the proposition tests all real cutoffs at or above that chosen threshold.",
+          "reviewer": "site-review-AlSKj9f8Eo_Z5rMS1QR78BavZ2Dg6G_Kz-UZd8wA-y0",
+          "scope": "Section 5.2 equation 5.4 restates the same eventual strict bound after division by a positive normalizer. Theorem 1.6 treats weight three. Conjecture 5.1 concerns a separate limit in the weight.",
+          "source_statement": "Conjecture 1.4 on page 3 of arXiv version three asserts the eventual strict magnitude bound for every real parameter at least two."
+        },
+        "dependencies": "Mathlib supplies natural floor, finite natural intervals, prime factor counting with multiplicity, absolute value, base logarithms and real powers. The proposition takes no analytic estimates as hypotheses.",
+        "domains": "The weight, threshold and cutoff range over the reals. The finite sum indices are positive naturals, and the multiplicities are nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "4b39913a87086551813836688dd15b1ea6fb26e18a1fabae2f58c962458c5118",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aba3a19ba0da72cd2dc88301f572adb343a47fcbe03f92d2d87e360b160e82e6"
+        },
+        "nonvacuity": "The parameter domain includes two and three. Every real threshold has an unbounded ray of real cutoffs above it, so each admissible parameter imposes infinitely many actual inequalities.",
+        "preparer": "site-publication-ae62f17846f0d31fefb2de2e454ce4b573216f81",
+        "reviewer": "site-review-AlSKj9f8Eo_Z5rMS1QR78BavZ2Dg6G_Kz-UZd8wA-y0",
+        "source_sha256": "e4aad6eb924ef9152f1feaebf365616e0923fdba1ccdccf3a050f37f4728f6cb",
+        "target_digest": "8eadfc876349205e4b48ded20cf73306a07f98096bc4c2abb9e44f2f962f80d5"
+      },
       "source": {
         "authors": [
           "Daniel R. Johnston",
@@ -36,7 +60,7 @@
         "revision": "ae62f17846f0d31fefb2de2e454ce4b573216f81",
         "sha256": "e4aad6eb924ef9152f1feaebf365616e0923fdba1ccdccf3a050f37f4728f6cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8eadfc876349205e4b48ded20cf73306a07f98096bc4c2abb9e44f2f962f80d5"
     }
   }
